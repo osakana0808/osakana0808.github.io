@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>liar-hi-blo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav style="text-align:center;padding:10px;font-size:14px;background:#fff"><a href="/">アプリ一覧</a> ｜ <a href="https://apps.apple.com/jp/app/id6755128885">App Store で開く</a> ｜ <a href="/test/">Android版のテストに参加</a></nav>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <img src="img/app-icon.png" alt="" class="logo-mark">
+                <span>うそつきヒットアンドブロー</span>
+            </div>
+            <nav>
+                <a href="#how-to-play">遊び方</a>
+                <a href="#contact">サポート</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="hero-text">
+                <h1>戦略は、無限大</h1>
+                <p>嘘をつける、ヒットアンドブロー。<br>相手を騙すという選択肢で、戦略の幅が大幅に拡大する。</p>
+                <div class="store-badges">
+                    <a href="#" class="btn-store apple">App Storeからダウンロード</a>
+                    <a href="#" class="btn-store google">Google Playで手に入れよう</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="mockup">
+                    <img src="screenShots/1.PNG" alt="アプリ画面" class="mockup-img" id="slideshow-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-play" class="features">
+        <div class="container">
+            <h2>遊び方</h2>
+            <p class="subtitle">左右にスワイプしてチェック</p>
+            
+            <div class="slider-wrapper">
+                <div class="slider-container">
+                    <div class="card">
+                        <div class="step-visual">
+                            <span class="step-label">あなたの秘密の数字</span>
+                            <span class="digits">7305</span>
+                        </div>
+                        <h3>ステップ 1</h3>
+                        <p>秘密の数字を決めてゲームスタート！</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-visual">
+                            <span class="step-label">相手の数字を予想する</span>
+                            <div class="row">
+                                <span class="digits">1234</span>
+                                <span class="arrow">→</span>
+                                <span class="digits muted">????</span>
+                            </div>
+                        </div>
+                        <h3>ステップ 2</h3>
+                        <p>先攻のプレイヤーから、相手が決めた秘密の数字を予想します。</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-visual">
+                            <span class="result">1 HIT / 2 BLOW</span>
+                            <span class="step-label">どう答える？</span>
+                            <div class="options">
+                                <span class="opt-honest">正直に伝える</span>
+                                <span class="sep">|</span>
+                                <span class="opt-lie">嘘をつく</span>
+                            </div>
+                        </div>
+                        <h3>ステップ 3</h3>
+                        <p>後攻のプレイヤーはhitとblowの数を教えます。この時、嘘をつくことができます。</p>
+                    </div>
+                    <div class="card">
+                        <div class="step-visual">
+                            <span class="doubt">ダウト！</span>
+                            <span class="note">見破れば もう一度予想できる</span>
+                        </div>
+                        <h3>ステップ 4</h3>
+                        <p>先攻のプレイヤーは、相手がうそつきだと思ったらダウトを宣言！本当に嘘をついていた場合、もう一度予想できます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-links">
+                <a href="privacy.html">プライバシーポリシー</a>
+                <a href="mailto:muraemon.dev@gmail.com">お問い合わせ (メール)</a>
+                <a href="terms.html">利用規約</a>
+            </div>
+            <p class="copyright">&copy; 2026 村田拓夢 All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 画像のリスト
+            const images = [
+                'screenShots/1.PNG',
+                'screenShots/2.PNG',
+                'screenShots/3.PNG',
+                'screenShots/4.PNG'
+            ];
+
+            // 2. HTML要素を取得
+            const imgElement = document.getElementById('slideshow-image');
+
+            // 3. 現在表示している画像のインデックス
+            let currentIndex = 0;
+
+            // 4. 画像を切り替える関数
+            function changeImage() {
+                // インデックスを次に進める
+                currentIndex = (currentIndex + 1) % images.length;
+
+                // <img>タグのsrc属性を書き換える
+                imgElement.src = images[currentIndex];
+            }
+
+            // 5. 一定時間ごとにchangeImage関数を実行する
+            setInterval(changeImage, 3000);
+        });
+    </script>
+
+</body>
+</html>
