@@ -1,51 +1,46 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>Spot Alarm プライバシーポリシー / Privacy Policy</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 20px;
-    }
-    .lang-switcher {
-      margin-bottom: 20px;
-    }
-        .lang-button {
-      background-color: #ffffff; /* 背景色: 白 */
-      color: #2e7d32; /* 文字色: テーマカラーの緑 */
-      border: 1px solid #2e7d32; /* 境界線 */
-      border-radius: 20px; /* 角を丸くしてカプセル型に */
-      padding: 8px 18px; /* 内側の余白を調整 */
-      margin-right: 8px;
-      cursor: pointer;
-      font-weight: bold; /* 文字を太く */
-      font-size: 14px;
-      /* 変化を滑らかにするアニメーション */
-      transition: all 0.2s ease-in-out; 
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot Alarm プライバシーポリシー / Privacy Policy</title>
 
-    /* マウスが乗った時のスタイル */
-    .lang-button:hover {
-      background-color: #e8f5e9; /* 薄い緑色に変化 */
-    }
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="style.css">
+<script>
+    function switchLanguage(lang) {
+      const jaContent = document.getElementById('ja');
+      const enContent = document.getElementById('en');
 
-    /* 選択されているボタンのスタイル (activeクラスが付いた時) */
-    .lang-button.active {
-      background-color: #2e7d32; /* 背景色: テーマカラーの緑 */
-      color: #ffffff; /* 文字色: 白 */
-      border-color: #2e7d32; /* 境界線の色も合わせる */
+      // 1. コンテンツの表示/非表示を切り替え
+      if (lang === 'ja') {
+        jaContent.classList.remove('hidden');
+        enContent.classList.add('hidden');
+      } else {
+        jaContent.classList.add('hidden');
+        enContent.classList.remove('hidden');
+      }
+
+      // 2. ボタンのactiveクラスを切り替え
+      document.querySelectorAll('.lang-button').forEach(button => {
+        if (button.dataset.lang === lang) {
+          button.classList.add('active');
+        } else {
+          button.classList.remove('active');
+        }
+      });
     }
-    .hidden {
-      display: none;
-    }
-  </style>
+  </script>
 </head>
 <body>
-<nav style="text-align:center;padding:10px;font-size:14px;background:#fff"><a href="/">アプリ一覧</a></nav>
-
-  <div class="lang-switcher">
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">SpotAlarm</a>
+    <span class="header-links"><a href="/">アプリ一覧</a></span>
+  </div>
+</header>
+<div class="container legal">
+<div class="lang-switcher">
     <button class="lang-button active" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
     <button class="lang-button" data-lang="en" onclick="switchLanguage('en')">English</button>
   </div>
@@ -85,31 +80,10 @@
     <h2>Security</h2>
     <p>All processing is handled locally on the device, minimizing the risk of external data leakage.</p>
   </div>
-
-  <script>
-    function switchLanguage(lang) {
-      const jaContent = document.getElementById('ja');
-      const enContent = document.getElementById('en');
-
-      // 1. コンテンツの表示/非表示を切り替え
-      if (lang === 'ja') {
-        jaContent.classList.remove('hidden');
-        enContent.classList.add('hidden');
-      } else {
-        jaContent.classList.add('hidden');
-        enContent.classList.remove('hidden');
-      }
-
-      // 2. ボタンのactiveクラスを切り替え
-      document.querySelectorAll('.lang-button').forEach(button => {
-        if (button.dataset.lang === lang) {
-          button.classList.add('active');
-        } else {
-          button.classList.remove('active');
-        }
-      });
-    }
-  </script>
-
+</div>
+<footer class="site-footer">
+<div><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></div>
+<div>&copy; 2026 muraemon</div>
+</footer>
 </body>
 </html>

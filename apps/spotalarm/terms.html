@@ -1,50 +1,46 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <title>Spot Alarm 利用規約 / Terms of Use</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 20px;
-    }
-    .lang-switcher {
-      margin-bottom: 20px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spot Alarm 利用規約 / Terms of Use</title>
 
-    .lang-button {
-      background-color: #ffffff;
-      color: #2e7d32;
-      border: 1px solid #2e7d32;
-      border-radius: 20px;
-      padding: 8px 18px;
-      margin-right: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 14px;
-      transition: all 0.2s ease-in-out;
-    }
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="style.css">
+<script>
+    function switchLanguage(lang) {
+      const jaContent = document.getElementById('ja');
+      const enContent = document.getElementById('en');
 
-    .lang-button:hover {
-      background-color: #e8f5e9;
-    }
+      // 1. コンテンツの表示/非表示を切り替え
+      if (lang === 'ja') {
+        jaContent.classList.remove('hidden');
+        enContent.classList.add('hidden');
+      } else {
+        jaContent.classList.add('hidden');
+        enContent.classList.remove('hidden');
+      }
 
-    .lang-button.active {
-      background-color: #2e7d32;
-      color: #ffffff;
-      border-color: #2e7d32;
+      // 2. ボタンのactiveクラスを切り替え
+      document.querySelectorAll('.lang-button').forEach(button => {
+        if (button.dataset.lang === lang) {
+          button.classList.add('active');
+        } else {
+          button.classList.remove('active');
+        }
+      });
     }
-    
-    .hidden {
-      display: none;
-    }
-  </style>
+  </script>
 </head>
 <body>
-<nav style="text-align:center;padding:10px;font-size:14px;background:#fff"><a href="/">アプリ一覧</a></nav>
-
-  <div class="lang-switcher">
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./">SpotAlarm</a>
+    <span class="header-links"><a href="/">アプリ一覧</a></span>
+  </div>
+</header>
+<div class="container legal">
+<div class="lang-switcher">
     <button class="lang-button active" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
     <button class="lang-button" data-lang="en" onclick="switchLanguage('en')">English</button>
   </div>
@@ -91,31 +87,10 @@
     <h2>Modifications and Termination</h2>
     <p>The developer may modify the features or specifications of the App or terminate its availability at any time without prior notice.</p>
   </div>
-
-  <script>
-    function switchLanguage(lang) {
-      const jaContent = document.getElementById('ja');
-      const enContent = document.getElementById('en');
-
-      // 1. コンテンツの表示/非表示を切り替え
-      if (lang === 'ja') {
-        jaContent.classList.remove('hidden');
-        enContent.classList.add('hidden');
-      } else {
-        jaContent.classList.add('hidden');
-        enContent.classList.remove('hidden');
-      }
-
-      // 2. ボタンのactiveクラスを切り替え
-      document.querySelectorAll('.lang-button').forEach(button => {
-        if (button.dataset.lang === lang) {
-          button.classList.add('active');
-        } else {
-          button.classList.remove('active');
-        }
-      });
-    }
-  </script>
-
+</div>
+<footer class="site-footer">
+<div><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></div>
+<div>&copy; 2026 muraemon</div>
+</footer>
 </body>
 </html>
