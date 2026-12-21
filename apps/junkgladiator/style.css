@@ -1,0 +1,5 @@
+/* ジャンクグラディエーター の配色（アプリアイコンの暖色の暗い背景・オレンジ・青）。レイアウトは /site.css */
+:root{--bg:#1E1B17;--panel:#2E2922;--accent:#F2A541;--mark:#3FA7D6;--text:#EDE8DF;--dim:#AFA696}
+.hero .app-icon{width:112px;height:112px;border-radius:24px;margin-bottom:16px}
+.hero .short{color:var(--dim);font-size:.9rem;margin-top:-4px}
+.note{background:var(--panel);border-radius:12px;padding:16px 20px;margin:16px 0}
