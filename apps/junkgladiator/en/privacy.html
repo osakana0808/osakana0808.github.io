@@ -27,6 +27,7 @@
   <p>So that you can play without registering an account, the App signs you in anonymously with Firebase Authentication. The App collects the following information and stores it on the Developer's servers (Google Cloud):</p>
   <ul>
     <li><strong>Player ID:</strong> an alphanumeric ID assigned automatically by the anonymous sign-in. It is not linked to your name, email address, phone number or the like.</li>
+    <li><strong>Apple Account link (only if you link one):</strong> if you use Data transfer (データの引き継ぎ) on iPhone or iPad, the ID that Sign in with Apple issues for the App is stored together with your player ID, so that you can continue with the same Apple Account. Linking is optional; you can play without it. The App does not request or receive your name or email address.</li>
     <li><strong>Game data:</strong> the parts, bodies, materials and coins you own, upgrade levels, builds, battle records and rating, arena and ranking records, and the machine registered for online battles (your "ghost").</li>
     <li><strong>Player name:</strong> the name you choose freely.</li>
     <li><strong>Reports and blocks:</strong> which players' names you reported, and which players reported yours.</li>
@@ -38,6 +39,7 @@
   <h2>2. How We Use Information</h2>
   <ul>
     <li>To save your game data and process the results of gacha pulls, upgrades and battles</li>
+    <li>To transfer your data after you change devices or uninstall the App (only if you link an account)</li>
     <li>To pick opponents for online battles (by similar battle power)</li>
     <li>To decide the monthly rankings and give out their rewards</li>
     <li>To deliver purchased coins, and to make sure a purchase is never delivered twice</li>
@@ -64,6 +66,7 @@
   <ul>
     <li>Google Firebase (Authentication, Cloud Firestore, Cloud Functions: sign-in, data storage and game processing): <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a></li>
     <li>Google AdMob (ads): <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+    <li>Sign in with Apple (Apple; data transfer, only if you link an account): <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
     <li>App Store (Apple) and Google Play (payment for in-app purchases)</li>
   </ul>
   <p>Game data is stored in Google Cloud's Tokyo region. Except for the services above and where required by law, the Developer does not share your information with third parties.</p>
@@ -71,7 +74,8 @@
   <h2>6. Data Retention and Deletion</h2>
   <p>Game data is kept until you delete it. You can delete your data on the server and on your device at any time from Settings → Delete data (データを削除) in the App. See <a href="delete.html">Data deletion</a> for details.</p>
   <p>Purchase records (transaction ID, product, date and the player ID at the time) are kept after deletion, to make sure a purchase is never delivered twice and as accounting records.</p>
-  <p>The App has no way to transfer data to another device. Once you uninstall the App, your player ID can no longer be known, and data remaining on the server cannot be verified as yours.</p>
+  <p>If you have linked an Apple Account, deleting your data also revokes the link and deletes the ID issued for the App.</p>
+  <p>If you uninstall the App without linking an account, your player ID may no longer be known, and data remaining on the server may not be verifiable as yours.</p>
 
   <h2>7. Children's Privacy</h2>
   <p>The App does not knowingly collect personal information from children under 13.</p>
