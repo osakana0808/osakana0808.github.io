@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カスタムビンゴ - 参加用リンクを作る</title>
+<meta name="description" content="カスタムビンゴで作ったリストから、参加者に配るリンクと QR コードを作ります。">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main class="play">
+  <h1 data-t="makeTitle"></h1>
+  <p data-t="makeIntro"></p>
+
+  <label for="source" data-t="sourceLabel"></label>
+  <textarea id="source" rows="7" placeholder="[BingoList]" spellcheck="false"></textarea>
+  <p id="list-info" class="note" role="status"></p>
+
+  <fieldset>
+    <legend data-t="sizeLabel"></legend>
+    <div class="sizes">
+      <label><input type="radio" name="size" value="3"><span>3×3</span></label>
+      <label><input type="radio" name="size" value="4"><span>4×4</span></label>
+      <label><input type="radio" name="size" value="5" checked><span>5×5</span></label>
+      <label><input type="radio" name="size" value="6"><span>6×6</span></label>
+    </div>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="free" checked><span data-t="freeLabel"></span></label>
+
+  <section id="result" class="hidden">
+    <h2 data-t="resultTitle"></h2>
+    <canvas id="qr" role="img"></canvas>
+    <p id="qr-note" class="note"></p>
+    <input id="url" readonly>
+    <div class="buttons">
+      <button id="copy" class="button primary" data-t="copy"></button>
+      <a id="open" class="button" target="_blank" rel="noopener" data-t="open"></a>
+    </div>
+  </section>
+  <p class="note" data-t="privacyNote"></p>
+</main>
+<footer class="site-footer">
+  <div><a href="../privacy.html" data-t="privacy" data-t-href="privacyUrl"></a><a href="../terms.html" data-t="terms" data-t-href="termsUrl"></a></div>
+  <div>&copy; 2026 muraemon</div>
+</footer>
+<noscript><p class="play">このページには JavaScript が必要です。 / JavaScript is required.</p></noscript>
+<script type="module" src="make.js"></script>
+</body>
+</html>

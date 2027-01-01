@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カスタムビンゴ - ビンゴカード</title>
+<meta name="description" content="リンクを開くだけでビンゴカードが配られます。アプリのインストールは不要です。">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="play.css">
+</head>
+<body>
+<main class="play">
+  <section id="game" class="hidden">
+    <h1 id="list-name"></h1>
+    <p id="bingo" role="status"></p>
+    <div id="card"></div>
+    <p id="hint" class="note" data-t="hint"></p>
+    <p id="no-storage" class="note hidden" data-t="noStorage"></p>
+    <div class="buttons">
+      <button id="clear" class="button" data-t="clear"></button>
+      <button id="redraw" class="button" data-t="redraw"></button>
+    </div>
+  </section>
+
+  <section id="message" class="hidden">
+    <h1 data-t="appName"></h1>
+    <p id="message-text"></p>
+    <p><a href="make.html" data-t="toMake"></a></p>
+  </section>
+
+  <!-- 広告を入れるときはこの枠を差し替える。誤タップを防ぐため、カードとボタンから離しておく -->
+  <aside id="promo">
+    <a id="promo-link" href="../">
+      <img src="/img/custombingo/icon.png" alt="" width="48" height="48">
+      <span><strong data-t="promoTitle"></strong><small data-t="promoText"></small></span>
+    </a>
+  </aside>
+</main>
+<footer class="site-footer">
+  <div><a href="../privacy.html" data-t="privacy" data-t-href="privacyUrl"></a><a href="../terms.html" data-t="terms" data-t-href="termsUrl"></a></div>
+  <div>&copy; 2026 muraemon</div>
+</footer>
+<noscript><p class="play">このページには JavaScript が必要です。 / JavaScript is required.</p></noscript>
+<script type="module" src="play.js"></script>
+</body>
+</html>
